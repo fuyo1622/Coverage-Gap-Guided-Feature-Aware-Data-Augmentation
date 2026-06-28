@@ -1,0 +1,40 @@
+defaults:
+  scale: 0.005208333333333333  # 1 / 192
+  height: 720
+  width: 720
+  num_frames: 41
+  fps: 8
+  guidance_scale: 7.0
+  num_inference_steps: 50
+  rotation: 0
+
+lora_configs:
+  - repo: "ShuoChen20/DimensionX_12_basic_camera_lora"
+    weight_name: "x_left_1.8_lora_weights.safetensors"
+    adapter_name: "x_left"
+    suffix: "x_left"
+
+  - repo: "ShuoChen20/DimensionX_12_basic_camera_lora"
+    weight_name: "x_right_1.8_lora_weights.safetensors"
+    adapter_name: "x_right"
+    suffix: "x_right"
+
+  - repo: "ShuoChen20/DimensionX_12_basic_camera_lora"
+    weight_name: "y_down_0.8_lora_weights.safetensors"
+    adapter_name: "y_down"
+    suffix: "y_down"
+
+  - repo: "ShuoChen20/DimensionX_12_basic_camera_lora"
+    weight_name: "y_up_0.8_lora_weights.safetensors"
+    adapter_name: "y_up"
+    suffix: "y_up"
+
+  - repo: "ShuoChen20/DimensionX_12_basic_camera_lora"
+    weight_name: "zoom_in_1.8_lora_weights.safetensors"
+    adapter_name: "zoom_in"
+    suffix: "zoom_in"
+
+  - repo: "ShuoChen20/DimensionX_12_basic_camera_lora"
+    weight_name: "zoom_out_3.5_lora_weights.safetensors"
+    adapter_name: "zoom_out"
+    suffix: "zoom_out"

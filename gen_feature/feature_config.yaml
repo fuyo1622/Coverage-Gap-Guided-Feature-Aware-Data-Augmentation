@@ -1,0 +1,40 @@
+input:
+  image_dir: pseudo_test
+  extensions:
+    - .jpg
+
+output:
+  # Leave these blank to use the default sibling folders:
+  # <image_dir>_pose, <image_dir>_depth, <image_dir>_remove,
+  # <image_dir>_plane, and <image_dir>_feature.
+  pose_dir:
+  depth_dir:
+  remove_dir:
+  plane_dir:
+  feature_dir:
+
+models:
+  metrabs_model_dir: models/metrabs_mob3l_y4t
+  depth_repo_dir: external/Depth-Anything-V2
+  depth_checkpoint: models/depth_anything_v2_vits.pth
+  depth_encoder: vits
+  birefnet_repo_dir: external/BiRefNet
+  birefnet_checkpoint: models/BiRefNet-HRSOD/model.safetensors
+
+runtime:
+  python_exe: .venv_feature/Scripts/python.exe
+  depth_device: cpu
+  remove_device: cpu
+  remove_image_size:
+    - 512
+    - 512
+  half: false
+  log_interval: 10
+  skip_errors: true
+
+feature:
+  background_threshold: 127
+  intrinsics_method: average
+  orient_plane_normal: true
+  pose_space: 3d
+  pose_name_fallback_prefix: WB_

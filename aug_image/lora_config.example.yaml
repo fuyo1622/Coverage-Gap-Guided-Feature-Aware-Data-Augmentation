@@ -1,0 +1,45 @@
+defaults:
+  scale: 0.005208333333333333  # 1 / 192
+  height: 720
+  width: 720
+  num_frames: 41
+  fps: 8
+  guidance_scale: 7.0
+  num_inference_steps: 50
+
+lora_configs:
+  - repo: "ShuoChen20/DimensionX_4_orbit_camera_lora"
+    weight_name: "orbit_left_lora_weights.safetensors"
+    adapter_name: "orbit_left"
+    rotation: 0
+    suffix: "left_0"
+
+  - repo: "ShuoChen20/DimensionX_4_orbit_camera_lora"
+    weight_name: "orbit_right_lora_weights.safetensors"
+    adapter_name: "orbit_right"
+    rotation: 0
+    suffix: "right_0"
+
+  - repo: "ShuoChen20/DimensionX_4_orbit_camera_lora"
+    weight_name: "orbit_left_lora_weights.safetensors"
+    adapter_name: "orbit_left"
+    rotation: 90
+    suffix: "up_90"
+
+  - repo: "ShuoChen20/DimensionX_4_orbit_camera_lora"
+    weight_name: "orbit_right_lora_weights.safetensors"
+    adapter_name: "orbit_right"
+    rotation: 90
+    suffix: "down_90"
+
+  - repo: "ShuoChen20/DimensionX_4_orbit_camera_lora"
+    weight_name: "orbit_left_lora_weights.safetensors"
+    adapter_name: "orbit_left"
+    rotation: -90
+    suffix: "down_neg90"
+
+  - repo: "ShuoChen20/DimensionX_4_orbit_camera_lora"
+    weight_name: "orbit_right_lora_weights.safetensors"
+    adapter_name: "orbit_right"
+    rotation: -90
+    suffix: "up_neg90"
